@@ -16,19 +16,35 @@
 
   <main class="container page-content">
     <h1>Account & Data Deletion Request</h1>
-    <p>If you wish to delete your Stitch Master account and erase all associated shop data, please submit a deletion request using the form below or contact us directly.</p>
+    <p>If you wish to delete your Stitch Master account and erase all associated tailor shop data, please submit a deletion request using the form below.</p>
 
-    <form style="background: #212226; padding: 25px; border-radius: 8px; border: 1px solid #2f3036; margin-top: 20px;">
-      <label style="display:block; margin-bottom: 8px; color: #fff;">Registered Email Address:</label>
-      <input type="email" required placeholder="user@example.com" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff; margin-bottom: 15px;">
+    <div style="background: #212226; padding: 25px; border-radius: 8px; border: 1px solid #2f3036; margin-top: 20px;">
+      <form id="deletionForm">
+        <div style="margin-bottom: 15px;">
+          <label style="display:block; margin-bottom: 8px; color: #fff;">Full Name</label>
+          <input type="text" id="name" required placeholder="Enter your full name" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff;">
+        </div>
 
-      <label style="display:block; margin-bottom: 8px; color: #fff;">Reason for Deletion (Optional):</label>
-      <textarea rows="4" placeholder="Let us know how we can improve..." style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff; margin-bottom: 20px;"></textarea>
+        <div style="margin-bottom: 15px;">
+          <label style="display:block; margin-bottom: 8px; color: #fff;">Registered Email Address</label>
+          <input type="email" id="email" required placeholder="user@example.com" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff;">
+        </div>
 
-      <button type="submit" class="btn-primary" style="cursor: pointer; border: none;">Submit Deletion Request</button>
-    </form>
+        <div style="margin-bottom: 15px;">
+          <label style="display:block; margin-bottom: 8px; color: #fff;">Shop Name or Phone Number</label>
+          <input type="text" id="phone_or_shop" required placeholder="e.g. Royal Tailors / 01700000000" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff;">
+        </div>
 
-    <h2>Data That Will Be Deleted:</h2>
+        <div style="margin-bottom: 20px;">
+          <label style="display:block; margin-bottom: 8px; color: #fff;">Reason for Deletion (Optional)</label>
+          <textarea id="reason" rows="4" placeholder="Tell us why you are deleting your account..." style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #2f3036; background: #17181b; color: #fff;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="cursor: pointer; border: none; width: 100%;">Submit Deletion Request via Email</button>
+      </form>
+    </div>
+
+    <h2 style="margin-top: 30px;">Data That Will Be Deleted:</h2>
     <ul>
       <li>Your user account and profile information (Name, Email).</li>
       <li>All customer records, order details, and measurement entries associated with your account.</li>
@@ -43,5 +59,40 @@
       <p>&copy; 2026 Stitch Master. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- JavaScript to handle Mailto redirect -->
+  <script>
+    document.getElementById('deletionForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phoneOrShop = document.getElementById('phone_or_shop').value;
+        const reason = document.getElementById('reason').value || 'Not provided';
+
+        const targetEmail = "contact@smartdevelopment.bd";
+        const subject = encodeURIComponent("Account Deletion Request - Stitch Master");
+
+        const bodyText = `Hello Stitch Master Support Team,
+
+I would like to request the permanent deletion of my Stitch Master account and all associated personal and shop data.
+
+Account Details:
+----------------------------------------
+Full Name: ${name}
+Registered Email: ${email}
+Shop Name/Phone: ${phoneOrShop}
+Reason for Deletion: ${reason}
+----------------------------------------
+
+Please process my account deletion request as soon as possible.
+
+Thank you.`;
+
+        const encodedBody = encodeURIComponent(bodyText);
+
+        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${encodedBody}`;
+    });
+  </script>
 </body>
 </html>
